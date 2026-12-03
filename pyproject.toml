@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mri-preprocessing"
+version = "0.1.0"
+description = "MRI preprocessing in one command: N4 bias correction, resampling and intensity normalisation, with QC figures and a JSON record."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Amina Bouzid" }]
+requires-python = ">=3.10"
+dependencies = ["SimpleITK>=2.2", "numpy>=1.23", "matplotlib>=3.6", "typer>=0.12"]
+keywords = ["mri", "preprocessing", "n4", "bias field", "normalization", "medical imaging"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+demo = ["nilearn>=0.10"]
+
+[project.scripts]
+mri-prep = "mri_preprocessing.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/amina-bzd/mri-preprocessing"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
